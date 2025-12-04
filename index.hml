@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>SweetSkin – Exfoliantes Naturales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --color-bg: #fff7fb;
+      --color-primary: #ff7ba5;
+      --color-primary-dark: #e85c8b;
+      --color-secondary: #ffd685;
+      --color-accent: #7ed6c2;
+      --color-text: #3b3140;
+      --color-card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 247, 251, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #f3cbe0;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--color-primary-dark);
+      letter-spacing: 0.05em;
+    }
+
+    .logo span {
+      color: var(--color-accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--color-text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    /* GENERALES SECCIONES */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    section {
+      padding: 3rem 0 2rem;
+      border-bottom: 1px solid #f5dbe9;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h1, h2, h3 {
+      color: var(--color-primary-dark);
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+      font-size: 0.98rem;
+    }
+
+    .subtitulo {
+      color: #7f6f86;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* HERO / INICIO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #5e4d6b;
+      margin-bottom: 1rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: #ffe9f3;
+      border: 1px solid #ffc7e2;
+      color: #6e3c57;
+    }
+
+    .badge:nth-child(2) {
+      background: #e9fff9;
+      border-color: #b9f2de;
+      color: #1c6d5b;
+    }
+
+    .badge:nth-child(3) {
+      background: #fff5de;
+      border-color: #ffe1a9;
+      color: #7c5b1b;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary, .btn-outline {
+      border-radius: 999px;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      color: white;
+      box-shadow: 0 8px 20px rgba(232, 92, 139, 0.35);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.03);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--color-primary);
+      color: var(--color-primary-dark);
+    }
+
+    .btn-outline:hover {
+      background: #ffe6f0;
+    }
+
+    .hero-image {
+      background: radial-gradient(circle at top, #ffe9f6 0, #ffdfe9 35%, #fff 100%);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 18px 40px rgba(252, 164, 199, 0.35);
+      position: relative;
+      min-height: 240px;
+    }
+
+    .hero-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 10px solid #ffe4f3;
+      background: linear-gradient(145deg, #ff9fc0, #ffc2d8);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .hero-tag {
+      position: absolute;
+      bottom: 1.2rem;
+      left: 1.5rem;
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.8rem;
+      box-shadow: 0 6px 15px rgba(252, 164, 199, 0.25);
+    }
+
+    .hero-tag span {
+      font-weight: 600;
+      color: var(--color-primary-dark);
+    }
+
+    .hero-tag-right {
+      left: auto;
+      right: 1.5rem;
+      bottom: 3.5rem;
+    }
+
+    /* QUIÉNES SOMOS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .card {
+      background: var(--color-card);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 12px 25px rgba(207, 174, 205, 0.25);
+      border: 1px solid #f3cbe0;
+    }
+
+    .list-check {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .list-check li {
+      margin-bottom: 0.4rem;
+      padding-left: 1.3rem;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .list-check li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      top: 0.1rem;
+      font-size: 0.8rem;
+      color: var(--color-accent);
+    }
+
+    /* PRODUCTOS */
+    .productos-intro {
+      max-width: 640px;
+      margin-bottom: 1.5rem;
+    }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .producto-card {
+      background: var(--color-card);
+      border-radius: 18px;
+      padding: 1.3rem;
+      box-shadow: 0 10px 22px rgba(234, 180, 210, 0.3);
+      border: 1px solid #ffd5ea;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .producto-chip {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: #ffeef6;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      color: #a55275;
+    }
+
+    .producto-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .tag-nota {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      background: #e9fff9;
+      color: #1d6c5b;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-top: 0.5rem;
+    }
+
+    .burbuja {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #ffdbe9 40%, #ffb2d3 100%);
+      opacity: 0.5;
+      right: -20px;
+      top: -20px;
+    }
+
+    .burbuja.b2 {
+      left: -15px;
+      top: auto;
+      bottom: -15px;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #e4fff7 40%, #bdf7e0 100%);
+    }
+
+    /* EQUIPO */
+    .equipo-text {
+      max-width: 640px;
+      margin-bottom: 1.5rem;
+    }
+
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .equipo-item {
+      background: var(--color-card);
+      border-radius: 16px;
+      padding: 0.9rem;
+      text-align: center;
+      border: 1px dashed #ffcde8;
+      font-size: 0.9rem;
+    }
+
+    .equipo-item h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+      color: var(--color-primary-dark);
+    }
+
+    .equipo-rol {
+      font-size: 0.8rem;
+      color: #7f6f86;
+      margin-bottom: 0.4rem;
+    }
+
+    /* RESERVAS */
+    #reservas .card {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    form {
+      display: grid;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #7f6f86;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid #f0cfe1;
+      font-size: 0.9rem;
+      outline: none;
+      background: #fffdfd;
+    }
+
+    textarea {
+      border-radius: 14px;
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 2px rgba(255, 143, 183, 0.3);
+    }
+
+    .info-local {
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+      color: #6a5a76;
+    }
+
+    .info-local p {
+      margin-bottom: 0.3rem;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      padding: 1.5rem 1rem 2rem;
+      color: #8b7b93;
+      border-top: 1px solid #f5dbe9;
+    }
+
+    .redes {
+      margin-top: 0.3rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    .redes a {
+      text-decoration: none;
+      color: var(--color-primary-dark);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 800px) {
+      .hero, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        order: -1;
+      }
+
+      .productos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .equipo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+
+      .hero {
+        gap: 1.5rem;
+      }
+
+      .equipo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .logo img {
+  height: 55px;
+  width: auto;
+  display: block;
+}
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">Sweet<span>Skin</span></div>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#quienes-somos">Quiénes somos</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#reservas">Reservas</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- INICIO / HERO -->
+    <section id="inicio">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="subtitulo">Cuidado personal</div>
+          <h1>Exfoliantes naturales para una piel suave, luminosa y feliz</h1>
+          <p>
+            Creamos exfoliantes artesanales con ingredientes naturales, pensados para 
+            una rutina de cuidado de la piel más consciente, femenina y juvenil.
+          </p>
+
+          <div class="hero-badges">
+            <span class="badge">Veganos y libres de crueldad</span>
+            <span class="badge">Hechos a mano</span>
+            <span class="badge">Aromas suaves y deliciosos</span>
+          </div>
+
+          <div class="btn-group">
+            <a href="#reservas" class="btn-primary">Reservar pedido</a>
+            <a href="#productos" class="btn-outline">Ver versiones de exfoliantes</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="hero-circle">
+            Ritual de<br>exfoliación<br>con mucho glow ✨
+          </div>
+          <div class="hero-tag">
+            <span>100% natural</span> · Azúcar, café, frutos rojos y más.
+          </div>
+          <div class="hero-tag hero-tag-right">
+            Ideal para<br><span>regalos y detalles</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes-somos">
+      <div class="grid-2">
+        <div>
+          <div class="subtitulo">Quiénes somos</div>
+          <h2>Un pequeño taller dedicado al cuidado y amor por tu piel</h2>
+          <p>
+            Somos un emprendimiento juvenil que apuesta por exfoliantes naturales, 
+            suaves con tu piel y respetuosos con el ambiente. Cada frasco está 
+            elaborado de forma artesanal, midiendo texturas, aromas y combinaciones 
+            para darte una experiencia de spa en casa.
+          </p>
+          <p>
+            Nos inspira crear productos que se sientan bonitos por fuera y por dentro: 
+            desde la mezcla de ingredientes hasta el empaque, todo está pensado para 
+            que tu rutina de cuidado personal sea un momento de pausa y bienestar.
+          </p>
+          <ul class="list-check">
+            <li>Ingredientes naturales seleccionados con cuidado.</li>
+            <li>Sin parabenos, sin pruebas en animales.</li>
+            <li>Producción en pequeños lotes para garantizar frescura.</li>
+            <li>Presentaciones ideales para regalo o uso personal.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3>Nuestra inspiración</h3>
+            <p>
+              Creemos que el autocuidado no tiene por qué ser complicado ni costoso. 
+              Un exfoliante puede ser un detalle pequeño, pero también un recordatorio 
+              de que tu piel merece cariño, constancia y alegría.
+            </p>
+            <p>
+              Por eso trabajamos con combinaciones sencillas y efectivas como 
+              azúcar, café, frutos rojos, manzanilla y coco, buscando que cada 
+              versión conecte con un tipo de piel y personalidad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS / VERSIONES -->
+    <section id="productos">
+      <div class="subtitulo">Productos</div>
+      <h2>Versiones de exfoliantes que ofrecemos</h2>
+      <p class="productos-intro">
+        Cada exfoliante está pensado para un momento distinto: despertar la piel, 
+        mimarla después de un día largo o simplemente disfrutar de un aroma delicioso. 
+        Puedes usarlos en cuerpo, manos y pies, según tu rutina.
+      </p>
+
+      <div class="productos-grid">
+        <!-- Azúcar + café -->
+        <article class="producto-card">
+          <div class="burbuja"></div>
+          <span class="producto-chip">Energizante</span>
+          <h3>Exfoliante de azúcar + café</h3>
+          <p>
+            Ideal para mañanas con poca energía. La combinación de azúcar y café 
+            ayuda a retirar células muertas mientras activa la circulación y deja 
+            la piel más suave y despierta.
+          </p>
+          <p>
+            Recomendado para: piernas, brazos y zonas con resequedad. 
+            Evita usar en rostro si tienes piel muy sensible.
+          </p>
+          <div class="tag-nota">✓ Aroma intenso y reconfortante</div>
+        </article>
+
+        <!-- Frutos rojos -->
+        <article class="producto-card">
+          <div class="burbuja b2"></div>
+          <span class="producto-chip">Dulce & juvenil</span>
+          <h3>Exfoliante de frutos rojos</h3>
+          <p>
+            Un exfoliante suave con aroma frutal, perfecto para quienes aman los 
+            olores dulces pero frescos. Combina azúcar con extractos de frutos rojos 
+            que dejan la piel radiante.
+          </p>
+          <p>
+            Recomendado para: brazos, escote y manos. Ideal para 
+            una rutina de cuidado antes de salir o para un día especial.
+          </p>
+          <div class="tag-nota">✓ Toque romántico y femenino</div>
+        </article>
+
+        <!-- De azúcar -->
+        <article class="producto-card">
+          <div class="burbuja"></div>
+          <span class="producto-chip">Clásico suave</span>
+          <h3>Exfoliante de azúcar</h3>
+          <p>
+            La versión más sencilla y versátil. Exfolia de forma suave y 
+            puede combinarse con tu aceite favorito para personalizar tu rutina.
+          </p>
+          <p>
+            Recomendado para: todo tipo de piel en cuerpo (no abrasivo). 
+            Perfecto para quienes recién empiezan en el mundo del exfoliante.
+          </p>
+          <div class="tag-nota">✓ Minimalista pero efectivo</div>
+        </article>
+
+        <!-- Manzanilla con coco -->
+        <article class="producto-card">
+          <div class="burbuja b2"></div>
+          <span class="producto-chip">Calmante</span>
+          <h3>Exfoliante de manzanilla con coco</h3>
+          <p>
+            Pensado para pieles sensibles. La manzanilla ayuda a calmar, mientras 
+            el coco aporta hidratación y una textura cremosa que se siente como un abrazo.
+          </p>
+          <p>
+            Recomendado para: zonas delicadas como brazos, hombros y piernas secas. 
+            Ideal para usar de noche, antes de la hidratante.
+          </p>
+          <div class="tag-nota">✓ Aroma suave y relajante</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo">
+      <div class="subtitulo">Equipo</div>
+      <h2>Personas detrás de cada frasco</h2>
+      <p class="equipo-text">
+        Nuestro equipo está formado por estudiantes y jóvenes emprendedores que 
+        disfrutan diseñar productos bonitos, cuidar cada detalle y aprender del 
+        mundo del cuidado personal. Cada rol es importante para que tu pedido 
+        llegue con cariño y a tiempo.
+      </p>
+
+      <div class="equipo-grid">
+        <div class="equipo-item">
+          <h3>Formulación y pruebas</h3>
+          <div class="equipo-rol">Diseño de texturas y mezclas</div>
+          <p>Se encargan de probar combinaciones, ajustar proporciones y 
+            asegurarse de que cada exfoliante se sienta agradable en la piel.</p>
+        </div>
+        <div class="equipo-item">
+          <h3>Producción artesanal</h3>
+          <div class="equipo-rol">Preparación por lotes</div>
+          <p>Mezclan, pesan y envasan los exfoliantes a mano, cuidando la higiene, 
+            el orden y la consistencia de cada unidad.</p>
+        </div>
+        <div class="equipo-item">
+          <h3>Diseño & empaque</h3>
+          <div class="equipo-rol">Etiquetas y detalles finales</div>
+          <p>Dan vida a la parte visual: etiquetas, listones, mensajes y todo lo 
+            que hace que el producto se vea lindo para regalar o usar.</p>
+        </div>
+        <div class="equipo-item">
+          <h3>Redes & comunicación</h3>
+          <div class="equipo-rol">Fotos y mensajes</div>
+          <p>Se encargan de mostrar el proceso, responder dudas y compartir tips 
+            de uso en redes sociales.</p>
+        </div>
+        <div class="equipo-item">
+          <h3>Pedidos & entregas</h3>
+          <div class="equipo-rol">Coordinación con clientes</div>
+          <p>Organizan las reservas, coordinan entregas y aseguran que tu pedido 
+            llegue como lo esperabas.</p>
+        </div>
+        <div class="equipo-item">
+          <h3>Calidad & feedback</h3>
+          <div class="equipo-rol">Escuchar para mejorar</div>
+          <p>Recogen opiniones, revisan sugerencias y proponen mejoras para 
+            futuras ediciones de los exfoliantes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section id="reservas">
+      <div class="subtitulo">Reservas</div>
+      <h2>Haz tu reserva de exfoliantes</h2>
+      <p>
+        Completa el formulario para hacer tu pedido o escribirnos tus consultas. 
+        Te responderemos lo más pronto posible para confirmar stock, sabores y entrega.
+      </p>
+
+      <div class="card">
+        <form onsubmit="enviarWhatsApp(event)">
+          <div>
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre">
+          </div>
+
+          <div>
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com">
+          </div>
+
+          <div>
+            <label for="version">Versión de exfoliante</label>
+            <select id="version" name="version">
+              <option value="">Selecciona una opción</option>
+              <option>Azúcar + café</option>
+              <option>Frutos rojos</option>
+              <option>Azúcar</option>
+              <option>Manzanilla con coco</option>
+              <option>Combinado / Pack</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="cantidad">Cantidad de frascos</label>
+            <input type="number" id="cantidad" name="cantidad" min="1" placeholder="Ejemplo: 2">
+          </div>
+
+          <div>
+            <label for="mensaje">Mensaje o comentarios</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Indica si es para regalo, tipo de piel o dudas que tengas."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Enviar solicitud</button>
+        </form>
+
+        <div class="info-local">
+          <p><strong>Ubicación:</strong> Chincha, Perú (entregas a coordinar)</p>
+          <p><strong>Horario de atención:</strong> Lunes a sábado, 9:00 a.m. – 7:00 p.m.</p>
+          <p><strong>Contacto:</strong> +51 937 209 522</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 SweetSkin – Exfoliantes naturales y artesanales.
+    <div class="redes">
+      <div class="redes">
+  <span>Síguenos:</span>
+
+  <a href="https://www.instagram.com/sweetskin_25?igsh=MWxqNDdwbjIydTZzOA==" target="_blank">
+    Instagram
+  </a>
+
+  <a href="https://www.tiktok.com/@sweetskin32?_r=1&_t=ZS-91tiXRp9euG" target="_blank">
+    TikTok
+  </a>
+
+  <a href="https://wa.me/qr/XL3NIBS7M5EIA1" target="_blank">
+    WhatsApp
+  </a>
+</div>
+  </footer>
+<script>
+  function enviarWhatsApp(event) {
+    event.preventDefault(); // Evita que se recargue la página
+
+    const nombre = document.getElementById('nombre').value;
+    const correo = document.getElementById('correo').value;
+    const version = document.getElementById('version').value;
+    const cantidad = document.getElementById('cantidad').value;
+    const mensajeExtra = document.getElementById('mensaje').value;
+
+    // ⚠️ CAMBIA ESTE NÚMERO POR TU WHATSAPP (con código de país, sin +)
+    const telefono = "51937209522";
+
+    // Usamos \n para los saltos de línea
+    let texto =
+      "Hola SweetSkin, quiero hacer una reserva de exfoliantes:\n\n" +
+      "👤 Nombre: " + nombre + "\n" +
+      "📧 Correo: " + correo + "\n" +
+      "🧴 Versión: " + version + "\n" +
+      "📦 Cantidad: " + cantidad + "\n" +
+      "📝 Mensaje: " + mensajeExtra;
+
+    // Codificamos TODO el mensaje una sola vez
+    let url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(texto);
+
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
